@@ -9,11 +9,13 @@
                         $id_buku = $_POST['id_buku'];
                         $id_user = $_SESSION['user']['id_user'];
                         $tanggal_peminjaman = $_POST['tanggal_peminjaman'];
-                        $tanggal_pengembalian = $_POST['tanggal_pengembalian'];
+
+                        // Hitung tanggal jatuh tempo (7 hari dari tanggal peminjaman)
+                        $tanggal_jatuh_tempo = date('Y-m-d', strtotime($tanggal_peminjaman . ' + 7 days'));
                         $status_peminjaman = $_POST['status_peminjaman'];
 
-                        $query = mysqli_query($koneksi, "INSERT INTO peminjaman(id_buku, id_user, tanggal_peminjaman, tanggal_pengembalian, status_peminjaman) 
-                                                        VALUES('$id_buku', '$id_user', '$tanggal_peminjaman', '$tanggal_pengembalian', '$status_peminjaman')");
+                        $query = mysqli_query($koneksi, "INSERT INTO peminjaman(id_buku, id_user, tanggal_peminjaman, tanggal_jatuh_tempo, status_peminjaman)
+                                                        VALUES('$id_buku', '$id_user', '$tanggal_peminjaman', '$tanggal_jatuh_tempo', '$status_peminjaman')");
 
                         if ($query) {
                             echo "<script>alert('Tambah data berhasil.');</script>";
@@ -48,12 +50,7 @@
                         </div>
                     </div>
 
-                    <div class="row mb-3">
-                        <div class="col-md-2">Tanggal Pengembalian</div>
-                        <div class="col-md-8">
-                            <input type="date" class="form-control" name="tanggal_pengembalian">
-                        </div>
-                    </div>
+
 
                     <div class="row mb-3">
                         <div class="col-md-2">Status Peminjaman</div>

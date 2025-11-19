@@ -58,6 +58,16 @@ if(!isset($_SESSION['user'])){
                                 <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div>
                                 Buku
                             </a>
+                            <?php
+                                if($_SESSION['user']['level'] == 'admin'){
+                                    ?>
+                            <a class="nav-link" href="?page=user">
+                                <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div>
+                                User
+                            </a>
+                                    <?php
+                                }
+                                ?>
                                     <?php
                                 }else{
                                     ?>
@@ -76,7 +86,7 @@ if(!isset($_SESSION['user'])){
                            
                             <a class="nav-link" href="logout.php">
                                 <div class="sb-nav-link-icon"><i class="fas fa-power-of"></i></div>
-                                Logout
+                                Keluar
                             </a>
                             
                         </div>

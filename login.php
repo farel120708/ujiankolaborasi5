@@ -21,7 +21,7 @@ include "koneksi.php";
                         <div class="row justify-content-center">
                             <div class="col-lg-5">
                                 <div class="card shadow-lg border-0 rounded-lg mt-5">
-                                    <div class="card-header"><h3 class="text-center font-weight-light my-4">Login ke PerpusKu</h3></div>
+                                    <div class="card-header"><h3 class="text-center font-weight-light my-4">Masuk ke PerpusKu</h3></div>
                                     <div class="card-body">
                                          <?php
                                         if(isset($_POST['login'])) {
@@ -44,17 +44,17 @@ include "koneksi.php";
                                         <form method="post">
                                             <div class="form-floating mb-3">
                                                 <input class="form-control" id="inputEmail" type="text" name="username" placeholder="enter username" />
-                                                <label for="inputEmail">Username</label>
+                                                <label for="inputEmail">kata pengguna</label>
                                             </div>
                                             <div class="form-floating mb-3">
                                                 <input class="form-control" id="inputPassword" name="password" type="password" placeholder="Password" />
-                                                <label for="inputPassword">Password</label>
+                                                <label for="inputPassword">kata sandi</label>
                                             </div>
                                            
                                             <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
                                 
-                                                <button class="btn btn-primary"type="submit" name="login" value="login">Login</button>
-                                                <a class="btn btn-danger" href="register.php">register</a>
+                                                <button class="btn btn-primary"type="submit" name="login" value="login">Masuk</button>
+                                                <a class="btn btn-danger" href="register.php">Daftar</a>
                                             </div>
                                         </form>
                                     </div>

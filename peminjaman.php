@@ -9,12 +9,14 @@
                 <table class="table table-bordered" id="datatable" width="100%" cellspacing="0">
                     <tr>
                         <th>No</th>
-                        <th>User</th>
+                        <th>Nama_pengguna</th>
                         <th>Buku</th>
                         <th>Tanggal Peminjaman</th>
+                        <th>Tanggal Jatuh Tempo</th>
                         <th>Tanggal Pengembalian</th>
                         <th>Status Peminjaman</th>
-                        <th>Akasi</th>
+                        <th>Denda</th>
+                        <th>Aksi</th>
                     </tr>
 
                     <?php
@@ -33,11 +35,13 @@
                             <td><?php echo $data['nama']; ?></td>
                             <td><?php echo $data['judul']; ?></td>
                             <td><?php echo $data['tanggal_peminjaman']; ?></td>
+                            <td><?php echo $data['tanggal_jatuh_tempo']; ?></td>
                             <td><?php echo $data['tanggal_pengembalian']; ?></td>
                             <td><?php echo $data['status_peminjaman']; ?></td>
+                            <td style="color: <?= $data['denda'] > 0 ? 'red' : 'inherit'; ?>; font-weight: <?= $data['denda'] > 0 ? 'bold' : 'normal'; ?>;"><?php echo $data['denda'] ? 'Rp ' . number_format($data['denda']) : '-'; ?></td>
                             <td>
-                                <?php 
-                                if($data['status_peminjaman'] != 'dikebalikan') {
+                                <?php
+                                if($data['status_peminjaman'] != 'dikembalikan') {
                                     
                                 
                                 ?>

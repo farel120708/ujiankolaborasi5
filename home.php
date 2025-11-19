@@ -52,6 +52,26 @@
     </div>
 </div>
 
+<h2 class="mt-5">Cover Buku Terbaru</h2>
+<div class="row">
+    <?php
+    $query = mysqli_query($koneksi, "SELECT * FROM buku LEFT JOIN kategori ON buku.id_kategori = kategori.id_kategori WHERE gambar IS NOT NULL AND gambar != '' ORDER BY id_buku DESC LIMIT 6");
+    while ($data = mysqli_fetch_array($query)) {
+        ?>
+        <div class="col-md-2 mb-4">
+            <div class="card">
+                <img src="assets/img/buku/<?php echo $data['gambar']; ?>" class="card-img-top" alt="<?php echo $data['judul']; ?>" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h6 class="card-title"><?php echo $data['judul']; ?></h6>
+                    <p class="card-text text-muted"><?php echo $data['kategori']; ?></p>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+    ?>
+</div>
+
 <div class="card">
     <div class="card-body">
         <table class="table table-bordered">

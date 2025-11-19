@@ -10,6 +10,7 @@
                 <th>penulis</th>
                 <th>penerbit</th>
                 <th>Tahun terbit</th>
+                <th>Gambar</th>
                 <th>Deskripsi</th>
                 <th>aksi</th>
             </tr>
@@ -26,8 +27,15 @@
                         <td><?php echo $data['penulis']; ?></td>
                         <td><?php echo $data['penerbit']; ?></td>
                         <td><?php echo $data['tahun_terbit']; ?></td>
+                        <td>
+                            <?php if (!empty($data['gambar'])): ?>
+                                <img src="assets/img/buku/<?php echo $data['gambar']; ?>" alt="Gambar Buku" width="50" height="auto">
+                            <?php else: ?>
+                                Tidak ada gambar
+                            <?php endif; ?>
+                        </td>
                         <td><?php echo $data['deskripsi']; ?></td>
-                        
+
                         <td>
                             <a href="?page=buku_ubah&id=<?php echo $data['id_buku']; ?>" class="btn btn-info">Ubah</a>
                             <a onclick="return confirm('yakin?');" href="?page=buku_hapus&id=<?php echo $data['id_buku']; ?>" class="btn btn-danger">Hapus</a>

@@ -2,7 +2,7 @@
 
 <div class="card">
     <div class="card-body">
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
             <?php
             if (isset($_POST['submit'])) {
                 $id_kategori = $_POST['id_kategori'];
@@ -12,9 +12,19 @@
                 $tahun_terbit = $_POST['tahun_terbit'];
                 $deskripsi = $_POST['deskripsi'];
 
+                // Handle gambar upload
+                $gambar = '';
+                if (!empty($_FILES['gambar']['name'])) {
+                    $target_dir = "assets/img/buku/";
+                    $target_file = $target_dir . basename($_FILES["gambar"]["name"]);
+                    if (move_uploaded_file($_FILES["gambar"]["tmp_name"], $target_file)) {
+                        $gambar = basename($_FILES["gambar"]["name"]);
+                    }
+                }
+
                 // Query simpan buku
-                $query = mysqli_query($koneksi, "INSERT INTO buku (id_kategori, judul, penulis, penerbit, tahun_terbit, deskripsi) 
-                    VALUES ('$id_kategori', '$judul', '$penulis', '$penerbit', '$tahun_terbit', '$deskripsi')");
+                $query = mysqli_query($koneksi, "INSERT INTO buku (id_kategori, judul, penulis, penerbit, tahun_terbit, deskripsi, gambar)
+                    VALUES ('$id_kategori', '$judul', '$penulis', '$penerbit', '$tahun_terbit', '$deskripsi', '$gambar')");
 
                 if ($query) {
                     echo '<script>alert("Tambah data berhasil."); location.href="?page=buku";</script>';
@@ -69,6 +79,14 @@
                 <label class="col-md-2 col-form-label">Tahun Terbit</label>
                 <div class="col-md-8">
                     <input type="number" class="form-control" name="tahun_terbit" required>
+                </div>
+            </div>
+
+            <!-- Gambar -->
+            <div class="row mb-3">
+                <label class="col-md-2 col-form-label">Gambar</label>
+                <div class="col-md-8">
+                    <input type="file" class="form-control" name="gambar" accept="image/*">
                 </div>
             </div>
 

@@ -18,13 +18,25 @@
                         $tanggal_pengembalian = $_POST['tanggal_pengembalian'];
                         $status_peminjaman = $_POST['status_peminjaman'];
 
+                        // Hitung denda jika terlambat
+                        $denda = 0;
+                        if ($status_peminjaman == 'dikembalikan' && !empty($tanggal_pengembalian) && !empty($data['tanggal_jatuh_tempo'])) {
+                            $due_date = strtotime($data['tanggal_jatuh_tempo']);
+                            $return_date = strtotime($tanggal_pengembalian);
+                            if ($return_date > $due_date) {
+                                $days_late = ceil(($return_date - $due_date) / (60 * 60 * 24));
+                                $denda = $days_late * 1000; // 1000 per hari keterlambatan
+                            }
+                        }
+
                         $query_update = mysqli_query($koneksi, "
-                            UPDATE peminjaman 
-                            SET 
+                            UPDATE peminjaman
+                            SET
                                 id_buku='$id_buku',
                                 tanggal_peminjaman='$tanggal_peminjaman',
                                 tanggal_pengembalian='$tanggal_pengembalian',
-                                status_peminjaman='$status_peminjaman'
+                                status_peminjaman='$status_peminjaman',
+                                denda='$denda'
                             WHERE id_peminjaman=$id
                         ");
 
@@ -74,12 +86,34 @@
                     <div class="row mb-3">
                         <div class="col-md-2">Status Peminjaman</div>
                         <div class="col-md-8">
-                            <select name="status_peminjaman" class="form-control">
+                            <select name="status_peminjaman" class="form-control" id="status_peminjaman">
                                 <option value="dipinjam" <?= ($data['status_peminjaman'] == 'dipinjam') ? 'selected' : ''; ?>>Dipinjam</option>
-                                <option value="dikebalikan" <?= ($data['status_peminjaman'] == 'dikebalikan') ? 'selected' : ''; ?>>Dikembalikan</option>
+                                <option value="dikembalikan" <?= ($data['status_peminjaman'] == 'dikembalikan') ? 'selected' : ''; ?>>Dikembalikan</option>
                             </select>
                         </div>
                     </div>
+
+                    <script>
+                        document.getElementById('status_peminjaman').addEventListener('change', function() {
+                            var tanggalPengembalian = document.getElementsByName('tanggal_pengembalian')[0];
+                            if (this.value === 'dikembalikan') {
+                                // Set tanggal pengembalian ke hari ini
+                                var today = new Date().toISOString().split('T')[0];
+                                tanggalPengembalian.value = today;
+                            } else {
+                                tanggalPengembalian.value = '';
+                            }
+                        });
+
+                        // Set nilai awal jika sudah dikembalikan
+                        window.addEventListener('load', function() {
+                            var statusSelect = document.getElementById('status_peminjaman');
+                            if (statusSelect.value === 'dikembalikan' && !document.getElementsByName('tanggal_pengembalian')[0].value) {
+                                var today = new Date().toISOString().split('T')[0];
+                                document.getElementsByName('tanggal_pengembalian')[0].value = today;
+                            }
+                        });
+                    </script>
 
                     <div class="row">
                         <div class="col-md-2"></div>
